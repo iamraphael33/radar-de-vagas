@@ -1,6 +1,34 @@
-# Radar de vagas
+# Radar de vagas 2.0
 
-Automação com n8n e JavaScript, com uma extensão opcional de IA local via Ollama.
+[Demo de 35 segundos](Radar.mp4) · [Fluxo avançado](workflows/Radar-2.json) · [Instalação](docs/Implantacao.md) · [Guia de entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
+
+A demonstração funciona sem conta ou infraestrutura. A versão avançada é um protótipo para implantação local. A execução integrada com Docker, PostgreSQL, Ollama e Telegram ainda precisa ser validada. O vídeo e as capturas da seção de demonstração mostram a versão original.
+
+## Como funciona a versão avançada
+
+![Fluxo avançado importado no n8n, com credenciais pendentes](docs/Fluxo.png)
+
+```mermaid
+flowchart TD
+ A[Gatilho manual ou horário] --> B[API Python]
+ C[Perfil e vagas em JSON] --> B
+ B --> D[Embeddings locais via Ollama]
+ D --> E[Dois trechos por vaga]
+ E --> F[Postgres seleciona uma vaga inédita]
+ F --> G[Agente n8n com Qwen]
+ H[Memória Postgres] <--> G
+ I[Calculadora] --- G
+ G --> J[Gravar análise]
+ J --> K{Cobertura de 80% ou mais?}
+ K -->|Sim| L[Aviso opcional no Telegram]
+ K -->|Não| M[Fim]
+```
+
+A API calcula a cobertura por correspondência textual e recupera evidências por similaridade vetorial. A cada execução o agente analisa até uma vaga inédita. A análise gerada não altera a pontuação. [Prompt do agente](prompts/analista.txt)
+
+Para testar sem Docker, use Python 3.10 ou superior na raiz com `python -m unittest discover -s tests`. Os testes usam vetores artificiais e verificam também a estrutura do JSON. A demonstração em Node.js tem testes próprios abaixo.
+
+## Demonstração original
 
 [Assistir à demonstração de 35 segundos](Radar.mp4) · [Workflow principal](Radar.json) · [Versão com IA](Radar-IA.json)
 
