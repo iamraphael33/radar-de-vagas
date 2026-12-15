@@ -1,0 +1,153 @@
+<!doctype html><meta charset="UTF-8"><title>Radar de vagas</title>
+<style>
+*{box-sizing:border-box}body{background:#0d192b;color:#f5fafc;font:30px Arial;margin:0;padding:64px}small{color:#5ce4c4;font:bold 24px monospace}h1{font-size:76px;margin:28px 0 8px}p{color:#b1c4da;margin:12px 0 32px}button{background:#233952;color:white;font:bold 29px Arial;padding:18px 32px;border:0;border-radius:14px;cursor:pointer}button.on,#go{background:#63ecc7;color:#102434}#go{float:right}article{margin:18px 0;background:#172943;padding:26px;border-radius:18px}b{font-size:35px}strong{float:right;color:#63ecc7;font-size:38px}i{display:block;background:#63ecc7;height:8px;border-radius:6px;margin:19px 0}aside{color:#bccde1;font-size:27px}section{margin-top:40px}footer{position:absolute;bottom:58px;width:952px;border-top:2px solid #324965;padding-top:30px;font-size:35px;line-height:1.4}
+</style>
+<small>RAPHAEL &nbsp; / &nbsp; AUTOMAÇÃO &nbsp; 01 &nbsp; • &nbsp; DADOS FICTÍCIOS</small>
+<h1>Radar de vagas</h1><p>Quais vagas combinam com o meu perfil?</p>
+<button class=on disabled>n8n</button> <button class=on disabled>SQL</button> <button class=on disabled>APIs</button> <button id=docker>+ Docker</button><button id=go>Comparar →</button>
+<section id=out></section><footer id=note></footer>
+<script>
+const nodes={
+  "name": "Radar de vagas",
+  "nodes": [
+    {
+      "id": "d0392003-727b-4fbf-a562-f7fe8862a113",
+      "name": "Iniciar",
+      "position": [
+        0,
+        240
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "becf133d-98df-426e-83fb-a1323ed32934",
+      "name": "Perfil e vagas",
+      "position": [
+        240,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"perfil\": [\n    \"n8n\",\n    \"SQL\",\n    \"APIs\"\n  ],\n  \"vagas\": [\n    {\n      \"titulo\": \"Analista de dados\",\n      \"requisitos\": [\n        \"SQL\",\n        \"Python\",\n        \"Power BI\"\n      ]\n    },\n    {\n      \"titulo\": \"Dev de automação\",\n      \"requisitos\": [\n        \"n8n\",\n        \"APIs\",\n        \"SQL\",\n        \"Docker\"\n      ]\n    },\n    {\n      \"titulo\": \"Dev de integrações\",\n      \"requisitos\": [\n        \"APIs\",\n        \"SQL\",\n        \"JavaScript\"\n      ]\n    },\n    {\n      \"titulo\": \"Dev de automação\",\n      \"requisitos\": [\n        \"n8n\",\n        \"APIs\",\n        \"SQL\",\n        \"Docker\"\n      ]\n    }\n  ]\n}}];",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "bb6f41f6-3d83-4e5b-8cb8-60ab369d43ea",
+      "name": "Remover duplicatas",
+      "position": [
+        480,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const {perfil,vagas}=$input.first().json;\nconst unicas=[...new Map(vagas.map(v=>[JSON.stringify(v),v])).values()];\nreturn unicas.map(v=>({json:{...v,perfil}}));",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "fe41d35a-b30a-45c9-9498-35ba2b464777",
+      "name": "Comparar requisitos",
+      "position": [
+        720,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const norm=s=>s.trim().toLowerCase();\nreturn $input.all().map(({json:v})=>{\n const p=new Set(v.perfil.map(norm));\n const r=[...new Map(v.requisitos.map(s=>[norm(s),s.trim()])).values()].filter(Boolean);\n const faltam=r.filter(s=>!p.has(norm(s)));\n return {json:{vaga:v.titulo,cobertura:r.length?Math.round(100*(1-faltam.length/r.length)):null,atendidos:r.length-faltam.length,total:r.length,faltam}};\n});",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "01d6f4b4-b744-4c61-b5be-61f0737bd046",
+      "name": "Ordenar vagas",
+      "position": [
+        960,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().sort((a,b)=>(b.json.cobertura??-1)-(a.json.cobertura??-1));",
+        "mode": "runOnceForAllItems"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Perfil e vagas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perfil e vagas": {
+      "main": [
+        [
+          {
+            "node": "Remover duplicatas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remover duplicatas": {
+      "main": [
+        [
+          {
+            "node": "Comparar requisitos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comparar requisitos": {
+      "main": [
+        [
+          {
+            "node": "Ordenar vagas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}.nodes
+function run(compare){
+let itens=[]
+for(const node of nodes.slice(1)){
+ const prev=itens
+ itens=new Function('$input',node.parameters.jsCode)({first:()=>prev[0],all:()=>prev})
+ if(node===nodes[1]){
+ const data=itens[0].json
+ if(docker.className)data.perfil.push('Docker')
+ if(!compare){
+ out.innerHTML=data.vagas.map(v=>'<article><b>'+v.titulo+'</b><aside>'+v.requisitos.join(' · ')+'</aside></article>').join('')
+ note.innerText='Quatro anúncios, uma repetição. O fluxo remove a cópia e compara os requisitos das três vagas.'
+ return
+ }
+ }
+}
+out.innerHTML=itens.map(({json:v})=>'<article><strong>'+v.cobertura+'%</strong><b>'+v.vaga+'</b><i style="width:'+v.cobertura+'%"></i><aside>'+v.atendidos+' de '+v.total+' requisitos · '+(v.faltam.length?'Fora do perfil — '+v.faltam.join(', '):'Todos atendidos')+'</aside></article>').join('')
+note.innerText=docker.className?'Com Docker, o perfil atende aos quatro requisitos da vaga de automação. As outras duas notas continuam iguais.':'A vaga de automação ficou em primeiro lugar. O perfil atende a três dos quatro requisitos. Falta Docker.'
+}
+go.onclick=()=>run(true)
+docker.onclick=()=>{docker.classList.toggle('on');docker.innerText=docker.className?'✓ Docker':'+ Docker';run(false);note.innerText='E se o perfil também incluir Docker? Vamos comparar as mesmas vagas outra vez.'}
+run(false)
+</script>
