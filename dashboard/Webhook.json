@@ -1,0 +1,56 @@
+{
+  "name": "Radar • Painel",
+  "nodes": [
+    {
+      "name": "Consultar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "12d1d4d8-9960-4e97-8c07-41e21c46249e",
+      "webhookId": "e03ed36d-dc48-433e-9e5b-d41b05289871",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "radar-painel",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      }
+    },
+    {
+      "name": "Ler dados",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "f849a97e-ec8c-4d20-a9c9-729ded566c79",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'db-'||chave id, resultado->'vaga'->>'titulo' title,'Perfil' AS \"group\", GREATEST(0,current_date-criado_em::date) AS day,(resultado->'vaga'->>'cobertura')::int value,coalesce(resultado->>'parecer','Sem parecer') detail,'Análise n8n' sub FROM analises ORDER BY criado_em DESC LIMIT 500",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Consultar": {
+      "main": [
+        [
+          {
+            "node": "Ler dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

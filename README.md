@@ -1,5 +1,13 @@
 # Radar de vagas 2.0
 
+## Dashboard interativo 3.0
+
+[Baixar o painel para abrir no navegador](dashboard/index.html) · [Vídeo de 36 segundos](dashboard/Demo.mp4) · [Instalação e n8n](dashboard/README.md) · [Prompt para Google AI Studio](dashboard/AI-Studio.md)
+
+![Visão geral de Radar](dashboard/Painel.jpg)
+
+O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Os exemplos e vídeos anteriores continuam disponíveis abaixo.
+
 [Demo de 35 segundos](Radar.mp4) · [Fluxo avançado](workflows/Radar-2.json) · [Instalação](docs/Implantacao.md) · [Guia de entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
 
 A demonstração funciona sem conta ou infraestrutura. A versão avançada é um protótipo para implantação local. A execução integrada com Docker, PostgreSQL, Ollama e Telegram ainda precisa ser validada. O vídeo e as capturas da seção de demonstração mostram a versão original.

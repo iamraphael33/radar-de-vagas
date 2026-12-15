@@ -1,0 +1,271 @@
+{
+  "kind": 0,
+  "name": "Radar",
+  "heading": "Carreira em foco",
+  "subtitle": "Compare requisitos e escolha quais vagas acompanhar.",
+  "list": "Oportunidades",
+  "saved": "Acompanhando",
+  "action": "Acompanhar vaga",
+  "stats": [
+    "Vagas encontradas",
+    "Cobertura média",
+    "Acompanhando"
+  ],
+  "chart": "Novas oportunidades",
+  "dist": "Áreas de atuação",
+  "accent": "#4e56d8",
+  "rows": [
+    {
+      "id": "demo0",
+      "day": 0,
+      "title": "Dev de automação",
+      "group": "Automação",
+      "sub": "Nuvem · Remoto",
+      "value": 75,
+      "detail": "Falta Docker. Experimente empacotar um workflow local."
+    },
+    {
+      "id": "demo1",
+      "day": 0,
+      "title": "Analista de dados",
+      "group": "Dados",
+      "sub": "Nuvem · Remoto",
+      "value": 33,
+      "detail": "Faltam Python e Power BI."
+    },
+    {
+      "id": "demo2",
+      "day": 1,
+      "title": "Dev de integrações",
+      "group": "Backend",
+      "sub": "Nuvem · Remoto",
+      "value": 67,
+      "detail": "Falta JavaScript."
+    },
+    {
+      "id": "demo3",
+      "day": 2,
+      "title": "Product Analyst",
+      "group": "Produto",
+      "sub": "Nuvem · Remoto",
+      "value": 80,
+      "detail": "Falta análise de coorte."
+    },
+    {
+      "id": "demo4",
+      "day": 3,
+      "title": "Especialista n8n",
+      "group": "Automação",
+      "sub": "Nuvem · Remoto",
+      "value": 90,
+      "detail": "Falta Redis."
+    },
+    {
+      "id": "demo5",
+      "day": 4,
+      "title": "Engenharia de dados",
+      "group": "Dados",
+      "sub": "Nuvem · Remoto",
+      "value": 50,
+      "detail": "Faltam Spark e Airflow."
+    },
+    {
+      "id": "demo6",
+      "day": 4,
+      "title": "Dev Node.js",
+      "group": "Backend",
+      "sub": "Nuvem · Remoto",
+      "value": 70,
+      "detail": "Faltam testes de API."
+    },
+    {
+      "id": "demo7",
+      "day": 5,
+      "title": "Analista de produto",
+      "group": "Produto",
+      "sub": "Nuvem · Remoto",
+      "value": 60,
+      "detail": "Falta pesquisa com usuários."
+    },
+    {
+      "id": "demo8",
+      "day": 6,
+      "title": "Dev de automação",
+      "group": "Automação",
+      "sub": "Órbita · Remoto",
+      "value": 75,
+      "detail": "Falta Docker. Experimente empacotar um workflow local."
+    },
+    {
+      "id": "demo9",
+      "day": 7,
+      "title": "Analista de dados",
+      "group": "Dados",
+      "sub": "Órbita · Remoto",
+      "value": 33,
+      "detail": "Faltam Python e Power BI."
+    },
+    {
+      "id": "demo10",
+      "day": 9,
+      "title": "Dev de integrações",
+      "group": "Backend",
+      "sub": "Órbita · Remoto",
+      "value": 67,
+      "detail": "Falta JavaScript."
+    },
+    {
+      "id": "demo11",
+      "day": 10,
+      "title": "Product Analyst",
+      "group": "Produto",
+      "sub": "Órbita · Remoto",
+      "value": 80,
+      "detail": "Falta análise de coorte."
+    },
+    {
+      "id": "demo12",
+      "day": 11,
+      "title": "Especialista n8n",
+      "group": "Automação",
+      "sub": "Órbita · Remoto",
+      "value": 90,
+      "detail": "Falta Redis."
+    },
+    {
+      "id": "demo13",
+      "day": 11,
+      "title": "Engenharia de dados",
+      "group": "Dados",
+      "sub": "Órbita · Remoto",
+      "value": 50,
+      "detail": "Faltam Spark e Airflow."
+    },
+    {
+      "id": "demo14",
+      "day": 12,
+      "title": "Dev Node.js",
+      "group": "Backend",
+      "sub": "Órbita · Remoto",
+      "value": 70,
+      "detail": "Faltam testes de API."
+    },
+    {
+      "id": "demo15",
+      "day": 13,
+      "title": "Analista de produto",
+      "group": "Produto",
+      "sub": "Órbita · Remoto",
+      "value": 60,
+      "detail": "Falta pesquisa com usuários."
+    },
+    {
+      "id": "demo16",
+      "day": 14,
+      "title": "Dev de automação",
+      "group": "Automação",
+      "sub": "Vento · Remoto",
+      "value": 75,
+      "detail": "Falta Docker. Experimente empacotar um workflow local."
+    },
+    {
+      "id": "demo17",
+      "day": 16,
+      "title": "Analista de dados",
+      "group": "Dados",
+      "sub": "Vento · Remoto",
+      "value": 33,
+      "detail": "Faltam Python e Power BI."
+    },
+    {
+      "id": "demo18",
+      "day": 18,
+      "title": "Dev de integrações",
+      "group": "Backend",
+      "sub": "Vento · Remoto",
+      "value": 67,
+      "detail": "Falta JavaScript."
+    },
+    {
+      "id": "demo19",
+      "day": 20,
+      "title": "Product Analyst",
+      "group": "Produto",
+      "sub": "Vento · Remoto",
+      "value": 80,
+      "detail": "Falta análise de coorte."
+    },
+    {
+      "id": "demo20",
+      "day": 21,
+      "title": "Especialista n8n",
+      "group": "Automação",
+      "sub": "Vento · Remoto",
+      "value": 90,
+      "detail": "Falta Redis."
+    },
+    {
+      "id": "demo21",
+      "day": 21,
+      "title": "Engenharia de dados",
+      "group": "Dados",
+      "sub": "Vento · Remoto",
+      "value": 50,
+      "detail": "Faltam Spark e Airflow."
+    },
+    {
+      "id": "demo22",
+      "day": 22,
+      "title": "Dev Node.js",
+      "group": "Backend",
+      "sub": "Vento · Remoto",
+      "value": 70,
+      "detail": "Faltam testes de API."
+    },
+    {
+      "id": "demo23",
+      "day": 23,
+      "title": "Analista de produto",
+      "group": "Produto",
+      "sub": "Vento · Remoto",
+      "value": 60,
+      "detail": "Falta pesquisa com usuários."
+    },
+    {
+      "id": "demo24",
+      "day": 24,
+      "title": "Dev de automação",
+      "group": "Automação",
+      "sub": "Aurora · Remoto",
+      "value": 75,
+      "detail": "Falta Docker. Experimente empacotar um workflow local."
+    },
+    {
+      "id": "demo25",
+      "day": 25,
+      "title": "Analista de dados",
+      "group": "Dados",
+      "sub": "Aurora · Remoto",
+      "value": 33,
+      "detail": "Faltam Python e Power BI."
+    },
+    {
+      "id": "demo26",
+      "day": 28,
+      "title": "Dev de integrações",
+      "group": "Backend",
+      "sub": "Aurora · Remoto",
+      "value": 67,
+      "detail": "Falta JavaScript."
+    },
+    {
+      "id": "demo27",
+      "day": 29,
+      "title": "Product Analyst",
+      "group": "Produto",
+      "sub": "Aurora · Remoto",
+      "value": 80,
+      "detail": "Falta análise de coorte."
+    }
+  ]
+}
