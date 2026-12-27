@@ -1,0 +1,9 @@
+services:
+  ollama:
+    profiles: ["completo"]
+  fonte:
+    profiles: ["completo"]
+  n8n:
+    depends_on: !override
+      postgres:
+        condition: service_healthy

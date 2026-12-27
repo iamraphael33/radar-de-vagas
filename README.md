@@ -1,14 +1,16 @@
-# Radar de vagas 2.0
+# Radar de Vagas
 
-## Dashboard interativo 3.0
+**Quais vagas vale a pena ler primeiro?** Compare requisitos com seu perfil, identifique lacunas e acompanhe oportunidades. A cobertura mede requisitos encontrados.
+
+## Painel interativo · demonstração atual
 
 [Baixar o painel para abrir no navegador](dashboard/index.html) · [Vídeo de 36 segundos](dashboard/Demo.mp4) · [Instalação e n8n](dashboard/README.md) · [Prompt para Google AI Studio](dashboard/AI-Studio.md)
 
 ![Visão geral de Radar](dashboard/Painel.jpg)
 
-O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Os exemplos e vídeos anteriores continuam disponíveis abaixo.
+O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Comece por esta versão, com 28 vagas fictícias. A demonstração original aparece ao final para reproduzir o cálculo em Node.js.
 
-[Demo de 35 segundos](Radar.mp4) · [Fluxo avançado](workflows/Radar-2.json) · [Instalação](docs/Implantacao.md) · [Guia de entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
+[Fluxo avançado](workflows/Radar-2.json) · [Instalação](docs/Implantacao.md)
 
 A demonstração funciona sem conta ou infraestrutura. A versão avançada é um protótipo para implantação local. A execução integrada com Docker, PostgreSQL, Ollama e Telegram ainda precisa ser validada. O vídeo e as capturas da seção de demonstração mostram a versão original.
 
@@ -36,7 +38,7 @@ A API calcula a cobertura por correspondência textual e recupera evidências po
 
 Para testar sem Docker, use Python 3.10 ou superior na raiz com `python -m unittest discover -s tests`. Os testes usam vetores artificiais e verificam também a estrutura do JSON. A demonstração em Node.js tem testes próprios abaixo.
 
-## Demonstração original
+## Referência técnica da versão original
 
 [Assistir à demonstração de 35 segundos](Radar.mp4) · [Workflow principal](Radar.json) · [Versão com IA](Radar-IA.json)
 
@@ -79,3 +81,14 @@ A cobertura não estima a chance de contratação. O protótipo não busca vagas
 ## Fluxo no editor
 
 ![Radar de vagas](Workflow.png)
+
+## Ambiente leve para testes
+
+O arquivo opcional requer Docker Compose 2.24.4 ou superior. Para abrir o editor local com PostgreSQL sem iniciar o Ollama, prepare o `.env` conforme o guia de instalação. Use um projeto por vez em máquinas com pouca memória.
+
+```sh
+docker compose -f docker-compose.yml -f compose.leve.yaml config --services
+docker compose -f docker-compose.yml -f compose.leve.yaml up -d
+```
+
+Repita os dois parâmetros `-f` ao gerenciar esse ambiente. O modo leve não desliga contêineres já ativos e não substitui o modelo por uma API. Mantenha as automações que exigem IA local desativadas. O procedimento completo do guia continua disponível para quem usa o modelo local.

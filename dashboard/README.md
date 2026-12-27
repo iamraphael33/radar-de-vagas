@@ -15,6 +15,6 @@ Use Node.js 22 ou 24. Dentro de dashboard, execute `npm ci`, `npm run check`, `n
 
 A cobertura vem do fluxo de análise. Como ele não informa a área, os registros conectados aparecem em Perfil.
 
-## Para a entrevista
+## Limites de uso
 
-Mostre como o período altera as métricas, explique a diferença entre os exemplos e a leitura do banco e abra o código do servidor. A chave fica fora do navegador. Para implantação multiusuário ainda faltam controle de acesso, persistência por usuário e testes integrados.
+O servidor mantém a chave fora do navegador. O painel foi projetado para um operador local. Não há persistência separada por usuário.
